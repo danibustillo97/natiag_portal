@@ -154,7 +154,7 @@ export function CanvasEffects({ type, intensity = 1, color = '#fbbf24' }: Canvas
     };
 
     const animateWaves = () => {
-      particles.forEach((wave, index) => {
+      particles.forEach((wave) => {
         ctx.beginPath();
         ctx.strokeStyle = `${color}40`;
         ctx.lineWidth = 2;

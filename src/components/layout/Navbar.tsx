@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { useTheme } from "next-themes";
-import { Moon, Sun, Menu, X, Zap, Wrench, Settings } from "lucide-react";
+import { Moon, Sun, Menu, X, Zap } from "lucide-react";
 import { useState, useEffect } from "react";
 
 export function Navbar() {

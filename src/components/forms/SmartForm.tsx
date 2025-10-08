@@ -23,8 +23,7 @@ export function SmartForm({ formType, onSubmit, className = "" }: SmartFormProps
   const [currentField, setCurrentField] = useState<string>('');
 
   const { fields, intelligence: formIntelligence, updateIntelligence } = SmartFormIntelligence({ 
-    formType, 
-    onIntelligenceUpdate: setIntelligence 
+    formType
   });
 
   // Generar sugerencias inteligentes basadas en el campo actual

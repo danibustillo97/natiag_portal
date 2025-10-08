@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Brain, Zap, MessageSquare, TrendingUp, Clock, Target, Lightbulb, CheckCircle } from 'lucide-react';
+import { Brain, MessageSquare, Clock, Target, Lightbulb } from 'lucide-react';
 
 interface UserBehavior {
   timeOnSite: number;
@@ -233,7 +233,7 @@ interface SmartFormIntelligenceProps {
   onIntelligenceUpdate: (data: any) => void;
 }
 
-export function SmartFormIntelligence({ formType, onIntelligenceUpdate }: SmartFormIntelligenceProps) {
+export function SmartFormIntelligence({ formType }: { formType: SmartFormIntelligenceProps['formType'] }) {
   const [formIntelligence, setFormIntelligence] = useState({
     autoComplete: {},
     suggestions: [],

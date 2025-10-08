@@ -11,7 +11,11 @@ import { n8n } from "@/lib/n8n-integration";
 import { 
   Zap,
   Brain,
-  Cpu
+  Cpu,
+  MapPin, 
+  Star, 
+  X,
+  Phone
 } from "lucide-react";
 
 export default function HomePage() {
@@ -23,6 +27,7 @@ export default function HomePage() {
     deviceType: 'desktop',
     interestLevel: 'low'
   });
+  const [chatbotOpen, setChatbotOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
   // Función simple para scroll suave
@@ -38,33 +43,7 @@ export default function HomePage() {
   
 
 
-  const handleSubmit = async (formType: 'contact' | 'quote' | 'event', data: any) => {
-    try {
-      let success = false;
-      
-      switch (formType) {
-        case 'contact':
-          success = await n8n.sendContactData(data, userBehavior);
-          break;
-        case 'quote':
-          success = await n8n.sendQuoteRequest(data, userBehavior);
-          break;
-        case 'event':
-          success = await n8n.sendEventData(data, userBehavior);
-          break;
-      }
-      
-      if (success) {
-        console.log(`${formType} data sent to n8n successfully`);
-        // Mostrar mensaje de éxito al usuario
-      } else {
-        console.error(`Failed to send ${formType} data to n8n`);
-        // Mostrar mensaje de error al usuario
-      }
-    } catch (error) {
-      console.error('Error submitting form:', error);
-    }
-  };
+  // Form submission handled by SuperSmartForm component with n8n integration
 
   const openWhatsApp = () => {
     const phoneNumber = '573014306991';

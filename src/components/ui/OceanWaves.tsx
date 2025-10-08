@@ -59,7 +59,7 @@ export function OceanWaves({ intensity = 1, color = '#fbbf24', speed = 1 }: Ocea
         { amplitude: 20 * intensity, frequency: 0.03, phase: Math.PI * 1.5, color, opacity: 0.3 },
       ];
 
-      waves.forEach((wave, index) => {
+      waves.forEach((wave) => {
         drawWave(wave.amplitude, wave.frequency, wave.phase, wave.color, wave.opacity);
       });
 

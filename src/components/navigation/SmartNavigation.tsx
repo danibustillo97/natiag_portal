@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Brain, Zap, Cpu, Sparkles, Menu, X, ChevronDown } from 'lucide-react';
+import { Brain, Zap, Cpu, Sparkles, Menu, X } from 'lucide-react';
 
 interface SmartNavigationProps {
   onNavigate: (section: string) => void;
@@ -179,7 +179,7 @@ export function SmartSectionIndicator({ sections, currentSection, onNavigate }: 
       className="fixed right-4 top-1/2 transform -translate-y-1/2 z-40"
     >
       <div className="bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl p-2">
-        {sections.map((section, index) => (
+        {sections.map((section) => (
           <motion.button
             key={section}
             onClick={() => onNavigate(section)}
