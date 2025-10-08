@@ -1,7 +1,6 @@
 import { createClient } from '@/lib/supabase/client'
 import { Database } from '@/types/database'
 
-type Payment = Database['public']['Tables']['payments']['Row']
 type PaymentInsert = Database['public']['Tables']['payments']['Insert']
 type PaymentUpdate = Database['public']['Tables']['payments']['Update']
 

@@ -77,7 +77,7 @@ export function SmartForm({ formType, onSubmit, className = "" }: SmartFormProps
   };
 
   const handleInputChange = (fieldName: string, value: string) => {
-    setFormData(prev => ({ ...prev, [fieldName]: value }));
+    setFormData((prev: Record<string, string>) => ({ ...prev, [fieldName]: value }));
     setCurrentField(fieldName);
     
     // Generar sugerencias inteligentes
@@ -89,7 +89,7 @@ export function SmartForm({ formType, onSubmit, className = "" }: SmartFormProps
   };
 
   const validateField = (fieldName: string, value: string) => {
-    const field = fields[fieldName];
+    const field = fields[fieldName as keyof typeof fields];
     if (!field) return;
 
     const newErrors = { ...errors };

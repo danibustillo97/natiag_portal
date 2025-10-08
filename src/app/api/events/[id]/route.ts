@@ -4,18 +4,19 @@ import { EventService } from '@/lib/services/events'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    const { id } = await params
     const eventService = new EventService()
-    const event = await eventService.getEvent(params.id)
+    const event = await eventService.getEvent(id)
 
     return NextResponse.json(event)
   } catch (error) {
@@ -29,20 +30,21 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    const { id } = await params
     const body = await request.json()
     const eventService = new EventService()
     
-    const updatedEvent = await eventService.updateEvent(params.id, body)
+    const updatedEvent = await eventService.updateEvent(id, body)
 
     return NextResponse.json(updatedEvent)
   } catch (error) {
@@ -56,18 +58,19 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    const { id } = await params
     const eventService = new EventService()
-    await eventService.deleteEvent(params.id)
+    await eventService.deleteEvent(id)
 
     return NextResponse.json({ message: 'Event deleted successfully' })
   } catch (error) {

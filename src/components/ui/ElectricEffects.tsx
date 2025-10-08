@@ -127,6 +127,7 @@ export function PowerGrid({ intensity = 1, color = '#fbbf24', speed = 1 }: Power
     };
 
     const drawGrid = () => {
+      if (!ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       time += 0.016 * speed;
 

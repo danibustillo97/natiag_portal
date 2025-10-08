@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
       return NextResponse.json(mockSuppliers)
     }
 
-    const supabase = createClient()
+    const supabase = await createClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
@@ -28,7 +28,9 @@ export async function GET(request: NextRequest) {
     if (service) {
       suppliers = await supplierService.getSuppliersByService(service)
     } else if (status) {
-      suppliers = await supplierService.getSuppliersByStatus(status)
+      // Filtrar por status usando el método getActiveSuppliers o getSuppliers
+      const allSuppliers = await supplierService.getSuppliers()
+      suppliers = allSuppliers.filter(supplier => supplier.status === status)
     } else {
       suppliers = await supplierService.getSuppliers()
     }
@@ -49,7 +51,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Supabase not configured' }, { status: 503 })
     }
 
-    const supabase = createClient()
+    const supabase = await createClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {

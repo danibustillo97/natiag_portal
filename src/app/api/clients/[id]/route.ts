@@ -4,18 +4,19 @@ import { ClientService } from '@/lib/services/clients'
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    const { id } = await params
     const clientService = new ClientService()
-    const client = await clientService.getClient(params.id)
+    const client = await clientService.getClient(id)
 
     return NextResponse.json(client)
   } catch (error) {
@@ -29,20 +30,21 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    const { id } = await params
     const body = await request.json()
     const clientService = new ClientService()
     
-    const updatedClient = await clientService.updateClient(params.id, body)
+    const updatedClient = await clientService.updateClient(id, body)
 
     return NextResponse.json(updatedClient)
   } catch (error) {
@@ -56,18 +58,19 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const supabase = createClient()
+    const supabase = await createClient()
     const { data: { user }, error: authError } = await supabase.auth.getUser()
 
     if (authError || !user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
+    const { id } = await params
     const clientService = new ClientService()
-    await clientService.deleteClient(params.id)
+    await clientService.deleteClient(id)
 
     return NextResponse.json({ message: 'Client deleted successfully' })
   } catch (error) {
