@@ -54,13 +54,7 @@
     scroll-behavior: smooth;
   }
 
-  .scroll-section {
-    min-height: 100vh;
-    scroll-snap-align: start;
-  }
-
   body {
-    scroll-snap-type: y mandatory;
     overflow-x: hidden;
   }
 

@@ -1,45 +1,22 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { motion } from "framer-motion";
 import { useState, useRef } from "react";
-import { useSectionScroll } from "@/lib/hooks/useSectionScroll";
 import { EventGallery } from "@/components/ui/EventGallery";
 import { RevolutionaryHero } from "@/components/hero/RevolutionaryHero";
-import { SmartNavigation, SmartSectionIndicator } from "@/components/navigation/SmartNavigation";
+import { SmartNavigation } from "@/components/navigation/SmartNavigation";
 import { RealIntelligence } from "@/components/intelligence/RealIntelligence";
 import { SuperSmartForm } from "@/components/forms/SuperSmartForm";
 import { n8n } from "@/lib/n8n-integration";
 import { 
-  Phone, 
-  Send,
   Zap,
   Brain,
-  Cpu,
-  Sparkles,
-  Target,
-  TrendingUp,
-  Lightbulb,
-  Bot,
-  X,
-  MapPin,
-  Calendar,
-  Users,
-  Star
+  Cpu
 } from "lucide-react";
 
 export default function HomePage() {
   const [currentSection, setCurrentSection] = useState('ai-platform');
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    message: ''
-  });
-  const [chatbotOpen, setChatbotOpen] = useState(false);
-  const [userBehavior, setUserBehavior] = useState({
+  const [userBehavior] = useState({
     timeOnSite: 0,
     sectionsVisited: [],
     interactionPattern: 'explorer',
@@ -48,24 +25,18 @@ export default function HomePage() {
   });
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Secciones para scroll
-  const sections = ['ai-platform', 'energy-ai', 'smart-events', 'ai-gallery', 'testimonials', 'contact'];
-  
-  // Hook para scroll por secciones
-  const { scrollToSection, currentSection: currentSectionIndex } = useSectionScroll({
-    sections,
-    duration: 800,
-    offset: 80
-  });
+  // Función simple para scroll suave
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ 
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  };
   
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-  };
 
   const handleSubmit = async (formType: 'contact' | 'quote' | 'event', data: any) => {
     try {
@@ -104,21 +75,13 @@ export default function HomePage() {
 
   const handleNavigation = (section: string) => {
     setCurrentSection(section);
-    const sectionIndex = sections.indexOf(section);
-    if (sectionIndex !== -1) {
-      scrollToSection(sectionIndex);
-    }
+    scrollToSection(section);
   };
 
   const handleGetStarted = () => {
     handleNavigation('energy-ai');
   };
 
-  const handleWatchDemo = () => {
-    console.log('Opening AI demo...');
-  };
-
-  const navigationSections = ['ai-platform', 'energy-ai', 'smart-events', 'ai-gallery'];
 
   return (
     <div ref={containerRef} className="bg-black">
@@ -128,49 +91,42 @@ export default function HomePage() {
         currentSection={currentSection} 
       />
       
-      {/* Section Indicator */}
-      <SmartSectionIndicator 
-        sections={navigationSections}
-        currentSection={currentSection}
-        onNavigate={handleNavigation}
-      />
 
       {/* Real Intelligence */}
       <RealIntelligence />
 
       {/* Revolutionary Hero */}
-      <section id="ai-platform" className="scroll-section">
+      <section id="ai-platform">
         <RevolutionaryHero 
           onGetStarted={handleGetStarted}
-          onWatchDemo={handleWatchDemo}
         />
       </section>
 
       {/* Energy AI Section */}
-      <section id="energy-ai" className="py-24 relative bg-black scroll-section">
+      <section id="energy-ai" className="py-12 sm:py-16 md:py-24 relative bg-black">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
-            className="text-center mb-16"
+            className="text-center mb-8 sm:mb-12 md:mb-16"
           >
-            <div className="inline-flex items-center space-x-2 border border-amber-400/20 rounded-full px-4 py-2 mb-8">
+            <div className="inline-flex items-center space-x-2 border border-amber-400/20 rounded-full px-3 sm:px-4 py-1.5 sm:py-2 mb-6 sm:mb-8">
               <div className="w-1 h-1 bg-amber-400 rounded-full" />
               <span className="text-amber-400 text-xs font-light tracking-widest">ENERGÍA</span>
             </div>
             
-            <h2 className="text-2xl md:text-4xl font-thin text-white mb-4 tracking-wider">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-thin text-white mb-3 sm:mb-4 tracking-wider">
               ENERGÍA PARA EVENTOS MASIVOS
             </h2>
-            <p className="text-white/50 text-sm font-light tracking-wide max-w-2xl mx-auto">
+            <p className="text-white/50 text-sm sm:text-base font-light tracking-wide max-w-2xl mx-auto">
               Soluciones eléctricas especializadas para eventos masivos, conciertos y plantas eléctricas industriales
             </p>
           </motion.div>
 
 
           {/* AI Features Grid */}
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {[
               {
                 icon: Brain,
@@ -196,7 +152,7 @@ export default function HomePage() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: index * 0.1 }}
-                className="border border-white/10 hover:border-amber-400/30 transition-all duration-500 p-6 bg-black/50 backdrop-blur-sm"
+                className="border border-white/10 hover:border-amber-400/30 transition-all duration-500 p-4 sm:p-6 bg-black/50 backdrop-blur-sm"
               >
                 <div className="flex items-center justify-between mb-4">
                   <div className="w-12 h-12 border border-amber-400/30 rounded-full flex items-center justify-center">
@@ -228,7 +184,7 @@ export default function HomePage() {
       </section>
 
       {/* Smart Events Section */}
-      <section id="smart-events" className="py-24 bg-black scroll-section">
+      <section id="smart-events" className="py-24 bg-black ">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -318,7 +274,7 @@ export default function HomePage() {
       </section>
 
       {/* AI Gallery Section */}
-      <section id="ai-gallery" className="py-24 bg-black scroll-section">
+      <section id="ai-gallery" className="py-24 bg-black ">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -375,7 +331,7 @@ export default function HomePage() {
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-24 bg-black scroll-section">
+      <section id="testimonials" className="py-24 bg-black ">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -447,7 +403,7 @@ export default function HomePage() {
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="py-24 bg-black scroll-section">
+      <section id="contact" className="py-24 bg-black ">
         <div className="container mx-auto px-4">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -474,7 +430,6 @@ export default function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
               className="max-w-2xl mx-auto"
-              data-scroll-disabled
             >
               {/* Smart Form */}
               <SuperSmartForm />
