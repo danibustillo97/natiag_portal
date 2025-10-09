@@ -97,3 +97,4 @@ src/app/
 **¡El panel de administración está funcionando perfectamente en `/admin`!** 🎉
 
 
+

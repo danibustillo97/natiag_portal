@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/sonner";
 import { AuthProvider } from "@/lib/auth/auth-provider";
 import { ThemeProvider } from "../components/theme-provider";
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -207,7 +206,6 @@ export default function RootLayout({
           <AuthProvider>
             <div className="min-h-screen bg-black dark:bg-black light:from-slate-50 light:via-blue-50 light:to-slate-100">
               <main>{children}</main>
-              <Footer />
             </div>
             <Toaster />
           </AuthProvider>
